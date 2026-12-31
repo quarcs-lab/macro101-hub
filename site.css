@@ -72,7 +72,7 @@ button{cursor:pointer}
 .panel-code,.panel-plot{position:absolute;color:#22303c;background:#fbf6ec;overflow:hidden}.dark .panel-code,.dark .panel-plot{background:#f3ebdd}
 .panel-code{left:15.4%;top:58.2%;width:67.95%;height:7.45%;display:flex;align-items:center;margin:0;padding:0 1%;font:500 14px/1.45 var(--mono);font-size:calc(var(--w)*.0152)}.panel-code code{font:inherit;white-space:pre}
 .panel-code i{font-style:normal;color:#a8480d}.panel-code b{font-weight:500;color:#b1330d}.panel-code u{text-decoration:none;color:#0f6f7c}
-.panel-plot{top:68.45%;height:25.2%}.panel-plot.one{left:15.4%;width:33%}.panel-plot.two{left:50.8%;width:32.55%}
+.panel-plot{top:68.45%;height:25.2%}.panel-plot.saving{left:15.4%;width:33%}.panel-plot.world{left:50.8%;width:32.55%}
 .panel-plot svg{display:block;width:100%;height:100%}
 .panel-plot text{font-family:var(--sans);font-size:24px;font-weight:550;fill:#3d4a55}.panel-plot .num{font-weight:700;fill:#12283b}
 .panel-plot .axis{fill:none;stroke:#3a3f45;stroke-width:3}.panel-plot .new{fill:none;stroke:#ef7d2d;stroke-width:9}.panel-plot .worn{fill:none;stroke:#1f8a9c;stroke-width:9}.panel-plot .down{stroke:#3a3f45;stroke-width:3;stroke-dasharray:6 7}.panel-plot .gain{stroke:#12283b;stroke-width:6}.panel-plot .dot{fill:#f7b733;stroke:#fbf6ec;stroke-width:5}
@@ -204,7 +204,7 @@ body{font-size:17px}.shell{max-width:calc(100% - 40px)}.nav-shell{max-width:calc
 .dark .desk-front{background-image:linear-gradient(rgba(20,10,4,.14),rgba(20,10,4,.14)),url(img/desk/wood.webp)}
 .panel-code,.panel-plot,.dial,.storm{position:relative;left:auto;top:auto;width:auto;height:auto}
 .panel-code,.panel-plot{border-radius:9px;box-shadow:0 0 0 1.5px #d6a06c,0 0 0 6px #fbdcae,0 0 0 7.5px #cf9560}
-.panel-plot.one,.panel-plot.two{left:auto;top:auto;width:auto;height:auto}.panel-plot svg{height:auto;aspect-ratio:509/316}
+.panel-plot.saving,.panel-plot.world{left:auto;top:auto;width:auto;height:auto}.panel-plot svg{height:auto;aspect-ratio:509/316}
 .panel-code{padding:12px;font-size:12px;line-height:1.7;margin-bottom:20px;overflow-x:auto}
 .dial.save,.dial.wear{display:block;left:auto;height:82px}.dial .name,.dial output{position:absolute;left:2px;right:2px;top:0;bottom:auto;font-size:16px;text-align:left}.dial output{text-align:right}.dial .short{display:none}.dial .long{display:inline}
 .dial:before{content:"";position:absolute;left:0;right:0;top:41px;height:14px;border-radius:9px;background:#8a4a18;box-shadow:inset 0 3px 4px #4f2607,0 0 0 3px #fbdcae,0 0 0 4px #d39a64}
