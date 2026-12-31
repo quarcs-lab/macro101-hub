@@ -1,13 +1,13 @@
-/* The website of Macro 101. The menu, the theme, the search, the questions, and the viewer work as on the Macro 102 Hub. */
+/* The website of Macro 101. The menu, the search, and the viewer work as on the Macro 102 Hub. The first screen is the desk of the cover. */
 {
 const $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [...e.querySelectorAll(q)];
 const root = document.documentElement, calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---- theme and menu ---- */
 const theme = $("#theme-toggle"), menu = $(".menu-button"), nav = $("#navigation"), header = $(".header"), row = $(".nav-shell");
-const themeName = () => theme.setAttribute("aria-label", `Switch to ${root.classList.contains("light") ? "dark" : "light"} theme`);
+const themeName = () => theme.setAttribute("aria-label", root.classList.contains("dark") ? "Switch to day" : "Switch to evening");
 themeName();
-theme.addEventListener("click", () => { const light = root.classList.toggle("light"); try { localStorage.setItem("theme", light ? "light" : "dark"); } catch (e) {} themeName(); });
+theme.addEventListener("click", () => { const dark = root.classList.toggle("dark"); try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {} themeName(); });
 const closeMenu = () => { nav.classList.remove("is-open"); menu.setAttribute("aria-expanded", "false"); };
 menu.addEventListener("click", () => menu.setAttribute("aria-expanded", String(nav.classList.toggle("is-open"))));
 const groups = $$(".nav-group-button"), closeGroups = (but) => groups.forEach((b) => { if (b !== but) b.setAttribute("aria-expanded", "false"); });
@@ -55,61 +55,51 @@ document.addEventListener("click", (e) => {            // the same link twice: g
 });
 open(false);
 
-/* ---- the model on the first screen: income and tools after a storm ---- */
-const A = 2, YEARS = 60, box = { s: 0.2, d: 0.1, k0: 1, year: YEARS, guess: "", run: 0, tools: false };
-const income = (k) => A * Math.cbrt(k), fix = (x, n = 2) => String(+x.toFixed(n));
-const path = () => { const k = [box.k0]; for (let t = 0; t < YEARS; t++) k.push(k[t] + box.s * income(k[t]) - box.d * k[t]); return k; };
-const rest = () => Math.pow(box.s * A / box.d, 1.5);
-const NS = "http://www.w3.org/2000/svg";
-function put(svg, parts) {
-  svg.replaceChildren(...parts.map(([tag, more, text]) => { const e = document.createElementNS(NS, tag); for (const n in more) e.setAttribute(n, more[n]); if (text !== undefined) e.textContent = text; return e; }));
-}
-function draw() {
-  const ks = path(), now = Math.min(box.year, YEARS), k = ks[now], star = rest(), end = income(star), svg = $("#plot");
-  const w = Math.max(260, svg.clientWidth || 620), h = svg.clientHeight || 360, x0 = 34, x1 = w - 10, y1 = 26, y0 = h - 36;
-  svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
-  const parts = [["path", { d: `M${x0} ${y1}V${y0}H${x1}`, class: "axis" }]];
-  const line = (points, c) => parts.push(["polyline", { points, class: "glow " + c }], ["polyline", { points, class: "curve " + c }]);
-  if (box.tools) {                                      // new tools and worn tools
-    const far = Math.max(12, star * 1.35, k * 1.15), top = Math.max(box.s * income(far), box.d * far) * 1.1;
-    const X = (v) => x0 + (x1 - x0) * v / far, Y = (v) => y0 - (y0 - y1) * v / top, up = box.s * income(k), low = box.d * k;
-    line([...Array(81).keys()].map((i) => { const v = far * (i / 80) ** 2; return `${X(v).toFixed(1)},${Y(box.s * income(v)).toFixed(1)}`; }).join(" "), "c1");
-    line(`${X(0)},${Y(0)} ${X(far)},${Y(box.d * far)}`, "c2");
-    parts.push(["path", { d: `M${X(star)} ${Y(box.d * star)}V${y0}`, class: "rest" }], ["line", { x1: X(k), y1: Y(up), x2: X(k), y2: Y(low), class: "gain" }], ["circle", { cx: X(k), cy: Y(up), r: 9, class: "dot" }],
-      ["text", { x: X(star), y: y0 + 18, "text-anchor": "middle", class: "big" }, `rest: ${fix(star, 1)}`], ["text", { x: x1, y: h - 2, "text-anchor": "end" }, star / far > .7 ? "" : "tools per person"], ["text", { x: x0 + 8, y: y1 - 8 }, "tools in one year"],
-      ["text", { x: X(far * .98), y: Y(box.s * income(far)) + (box.s * income(far) < box.d * far ? 24 : -14), "text-anchor": "end", class: "big c1" }, "new tools"], ["text", { x: X(far * .84), y: Y(box.d * far * .84) - 16, "text-anchor": "end", class: "big c2" }, "worn tools"]);
-  } else {                                              // income over the years
-    const ys = ks.map(income), top = Math.max(4.8, end * 1.14, ...ys.map((y) => y * 1.14)), X = (t) => x0 + (x1 - x0) * (t + 6) / (YEARS + 6), Y = (v) => y0 - (y0 - y1) * v / top;
-    parts.push(["path", { d: `M${x0} ${Y(end)}H${x1}`, class: "rest" }]);
-    line([`${X(-6)},${Y(4)}`, `${X(0)},${Y(4)}`, ...ys.slice(0, now + 1).map((y, t) => `${X(t).toFixed(1)},${Y(y).toFixed(1)}`)].join(" "), "c1");
-    parts.push(["circle", { cx: X(now), cy: Y(ys[now]), r: 9, class: "dot" }], ["text", { x: x0 - 8, y: Y(4) + 5, "text-anchor": "end" }, "4"], ["text", { x: x0 - 8, y: Y(2) + 5, "text-anchor": "end" }, "2"], ["text", { x: x0 + 8, y: y1 - 8 }, "income per person"],
-      ["text", { x: x1, y: Y(end) + (ys[now] > end + .02 ? 24 : -14), "text-anchor": "end", class: "big" }, `rest: ${fix(end)}`], ["text", { x: X(0), y: y0 + 18, "text-anchor": "middle" }, box.k0 === 1 ? "storm" : "0"], ["text", { x: X(30), y: y0 + 18, "text-anchor": "middle" }, "30"], ["text", { x: X(60), y: y0 + 18, "text-anchor": "end" }, "year 60"]);
+/* ---- the desk: the yellow slider moves saving, the blue one worn tools, and the green button sends the storm of Chapter 4 ---- */
+{
+  const A = 2, FAR = 21, TOP = 1.7, YEARS = 40, desk = $(".desk"), plot = $("#plot"), told = $("#told"), at = { s: .2, d: .1, k: 8, year: null };
+  const NS = "http://www.w3.org/2000/svg", X = (k) => 48 + 446 * k / FAR, Y = (v) => 262 - 236 * v / TOP;
+  const income = (k) => A * Math.cbrt(k), rest = () => Math.pow(at.s * A / at.d, 1.5), fix = (x, n = 1) => String(+x.toFixed(n));
+  const el = (tag, more, text) => { const e = document.createElementNS(NS, tag); for (const n in more) e.setAttribute(n, more[n]); if (text !== undefined) e.textContent = text; return e; };
+  let run = 0;
+  const draw = () => {
+    const star = rest(), v = at.s * income(at.k), low = at.d * at.k, end = Math.min(FAR, TOP / at.d), moving = at.year !== null;
+    const last = Math.min(FAR, Math.pow(TOP / (at.s * A), 3)), curve = [...Array(61).keys()].map((i) => { const k = last * (i / 60) ** 2; return X(k).toFixed(1) + "," + Y(at.s * income(k)).toFixed(1); }).join(" ");
+    const parts = [el("polyline", { points: curve, class: "new" }), el("path", { d: `M${X(0)} ${Y(0)}L${X(end).toFixed(1)} ${Y(at.d * end).toFixed(1)}`, class: "worn" }),
+      el("path", { d: `M${X(star).toFixed(1)} ${Y(at.d * star).toFixed(1)}V262`, class: "down" }), el("path", { d: "M48 20V262H494", class: "axis" })];
+    if (moving && v - low > .02) parts.push(el("path", { d: `M${X(at.k).toFixed(1)} ${Y(v).toFixed(1)}V${Y(low).toFixed(1)}`, class: "gain" }));
+    parts.push(el("circle", { cx: X(at.k).toFixed(1), cy: Y(v).toFixed(1), r: 15, class: "dot" }));
+    const side = star > 17 ? "end" : star < 3 ? "start" : "middle";
+    parts.push(el("text", { x: side === "end" ? 494 : side === "start" ? 48 : X(star).toFixed(1), y: 293, "text-anchor": side, class: "num" }, `${fix(star)} tools`), el("text", { x: 58, y: 34, class: "num" }, moving ? `year ${at.year}: income ${fix(income(at.k))}` : `income ${fix(income(at.k))}`));
+    plot.replaceChildren(...parts);
+    plot.setAttribute("aria-label", `New tools and worn tools. The two lines meet at ${fix(star)} tools for each person, with an income of ${fix(income(star))}.`);
+    $("#code").innerHTML = `<b>import</b> pymacro101 <b>as</b> pm\npm.saving(A=<i>2</i>, s=<i>${fix(at.s, 2)}</i>, d=<i>${fix(at.d, 2)}</i>).plot(<u>"diagram"</u>)\npm.facts.investment_and_income().plot()`;
+    const y = income(at.k), good = Math.min(1, Math.max(0, (y - 2) / 2));      /* the island is pale after the storm, and its colors come back with its income */
+    desk.style.setProperty("--sat", (.35 + .65 * good + Math.min(.15, Math.max(0, y - 4) * .1)).toFixed(2)); desk.style.setProperty("--lum", (.8 + .2 * good).toFixed(2));
+  };
+  const say = (words) => { told.textContent = words; };
+  const settle = () => { clearInterval(run); at.year = null; at.k = rest(); draw(); };
+  for (const n of ["s", "d"]) {
+    const input = $("#" + n), dial = input.parentElement;
+    const move = () => { at[n] = +input.value; dial.style.setProperty("--p", (at[n] - input.min) / (input.max - input.min)); const words = Math.round(at[n] * 100); $(`#${n}-out`).textContent = words + "%"; input.setAttribute("aria-valuetext", words + " percent"); settle(); };
+    input.addEventListener("input", move); input.addEventListener("change", () => say(`The island rests at ${fix(rest())} tools for each person, with an income of ${fix(income(rest()))}.`)); move();
   }
-  put(svg, parts);
-  $("#s-out").textContent = Math.round(box.s * 100) + " percent"; $("#d-out").textContent = Math.round(box.d * 100) + " percent";
-  $("#code").innerHTML = `pm.<u>saving</u>(A=<i>2</i>, s=<i>${fix(box.s)}</i>, d=<i>${fix(box.d)}</i>, k=<i>${box.k0}</i>).<u>plot</u>()`;
-  return { y: income(k), end, k, star };
+  $("#storm").addEventListener("click", () => {
+    clearInterval(run); at.k = rest() / 8; at.year = 0; draw(); say("The storm breaks seven of every eight tools.");
+    const step = () => { at.k += at.s * income(at.k) - at.d * at.k; at.year += 1; };
+    const done = () => { draw(); say(`${YEARS} years later, income is ${fix(income(at.k))} again, close to its resting point of ${fix(income(rest()))}.`); };
+    if (calm) { while (at.year < YEARS) step(); done(); return; }
+    setTimeout(() => { clearInterval(run); if (at.year !== 0) return; run = setInterval(() => { step(); if (at.year >= YEARS) { clearInterval(run); done(); } else draw(); }, 130); }, 900);
+  });
+  const world = $("#world"), name = $("#land"), dots = $$(".land", world), usual = name.textContent;
+  const near = (e) => {                                  /* the name of the country next to the finger */
+    const b = world.getBoundingClientRect(), x = (e.clientX - b.left) * 509 / b.width, y = (e.clientY - b.top) * 316 / b.height; let best = null, far = 900;
+    for (const d of dots) { const q = (d.getAttribute("cx") - x) ** 2 + (d.getAttribute("cy") - y) ** 2; if (q < far) { far = q; best = d; } }
+    dots.forEach((d) => d.classList.toggle("on", d === best)); name.textContent = best ? best.dataset.name : usual;
+  };
+  world.addEventListener("pointermove", near); world.addEventListener("pointerdown", near);
+  world.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") { dots.forEach((d) => d.classList.remove("on")); name.textContent = usual; } });
 }
-function tell() {
-  const r = draw(), t = $("#told"), usual = Math.abs(box.s - .2) < .001 && Math.abs(box.d - .1) < .001;
-  if (!box.begun) { t.textContent = "Each person had 8 tools and an income of 4. This morning, one tool is left. What happens next?"; return; }
-  if (box.k0 !== 1) { t.textContent = usual ? "A calm year: 8 tools, an income of 4, and nothing changes." : `Without a storm, the island moves to ${fix(r.star, 1)} tools and an income near ${fix(r.end)}.`; return; }
-  if (box.year < YEARS) { t.textContent = `Year ${box.year}: ${fix(r.k)} ${fix(r.k) === "1" ? "tool" : "tools"}, and an income of ${fix(r.y)}.`; return; }
-  if (!usual) { t.textContent = `After 60 years, income is ${fix(r.y)}. The resting point is an income of ${fix(r.end)}.`; return; }
-  t.textContent = { low: "You said that income stays low. It comes back, quickly at first and slowly later.", back: "You were right. It comes back quickly at first and slowly later, and it does not pass 4.", past: "You said that income passes 4. It comes back, but it does not pass 4. Chapter 4 explains why." }[box.guess] || "Income comes back, quickly at first and slowly later, and it does not pass 4.";
-}
-function play() {
-  clearInterval(box.run); box.year = calm ? YEARS : 0; tell();
-  if (!calm) box.run = setInterval(() => { box.year += 1; tell(); if (box.year >= YEARS) clearInterval(box.run); }, 80);
-}
-function storm() { box.k0 = 1; box.begun = true; play(); }
-$$("[data-guess]").forEach((b) => b.addEventListener("click", () => { box.guess = b.dataset.guess; $$("[data-guess]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); storm(); }));
-$("#storm").addEventListener("click", storm);
-$("#calm").addEventListener("click", () => { clearInterval(box.run); Object.assign(box, { begun: true, s: .2, d: .1, k0: 8, year: YEARS, guess: "" }); $("#s").value = .2; $("#d").value = .1; $$("[data-guess]").forEach((x) => x.setAttribute("aria-pressed", "false")); tell(); });
-for (const n of ["s", "d"]) $("#" + n).addEventListener("input", (e) => { clearInterval(box.run); box.begun = true; box[n] = +e.target.value; box.year = YEARS; tell(); });
-$("#tools-switch").addEventListener("click", (e) => { box.tools = !box.tools; e.currentTarget.setAttribute("aria-checked", String(box.tools)); draw(); });
-box.year = 0; tell();                                   // the island in the morning after the storm: the reader guesses first
-new ResizeObserver(() => draw()).observe($("#plot"));
 
 /* ---- search the chapters ---- */
 {
@@ -120,25 +110,10 @@ new ResizeObserver(() => draw()).observe($("#plot"));
       const text = c.dataset.search.toLowerCase();
       c.hidden = !((!one || text.startsWith(`chapter ${one[1]} `)) && words.every((w) => text.includes(w)) && (!topic.value || c.dataset.topic === topic.value)); if (!c.hidden) n++;
     });
-    $$(".curriculum-group").forEach((g) => { g.hidden = $$(".resource", g).every((c) => c.hidden); });
+    $$(".group").forEach((g) => { g.hidden = $$(".resource", g).every((c) => c.hidden); });
     count.textContent = `${n} of ${cards.length} chapters`; $(".empty").hidden = n !== 0;
   };
   find.addEventListener("input", filter); topic.addEventListener("change", filter); filter();
-}
-
-/* ---- six big questions ---- */
-{
-  const deck = $(".question-deck"), slides = $$("[data-slide]", deck), dots = $$("[data-go]", deck), pause = $("#pause-slides"); let i = 0, off = calm, over = false, inside = false, timer;
-  const show = () => { slides.forEach((s, k) => { s.hidden = k !== i; }); dots.forEach((d, k) => d.setAttribute("aria-pressed", String(k === i))); $("#slide-count").textContent = `0${i + 1} / 0${slides.length}`; };
-  const plan = () => { clearInterval(timer); if (!off && !over && !inside && !document.hidden) timer = setInterval(() => { i = (i + 1) % slides.length; show(); }, 10000); };
-  const go = (k) => { i = (k + slides.length) % slides.length; show(); plan(); };
-  const say = () => { pause.disabled = calm; pause.textContent = off ? "▶ Play" : "Ⅱ Pause"; pause.setAttribute("aria-label", off ? "Start automatic rotation" : "Pause automatic rotation"); $("#rotation-status").textContent = off ? "Automatic rotation paused" : "Changes every 10 seconds"; };
-  dots.forEach((d, k) => d.addEventListener("click", () => go(k)));
-  $("#previous-slide").addEventListener("click", () => go(i - 1)); $("#next-slide").addEventListener("click", () => go(i + 1));
-  pause.addEventListener("click", () => { off = !off; say(); plan(); });
-  deck.addEventListener("mouseenter", () => { over = true; plan(); }); deck.addEventListener("mouseleave", () => { over = false; plan(); });
-  deck.addEventListener("focusin", () => { inside = true; plan(); }); deck.addEventListener("focusout", () => setTimeout(() => { inside = deck.contains(document.activeElement); plan(); }, 0));
-  document.addEventListener("visibilitychange", plan); say(); plan();
 }
 
 /* ---- the viewer: mind maps, and pages of the book. A mind map opens large on a small screen, because its labels are small ---- */
@@ -163,7 +138,7 @@ new ResizeObserver(() => draw()).observe($("#plot"));
 if (!calm && "IntersectionObserver" in window) {
   const show = (c) => { c.classList.replace("fade-wait", "fade-in"); setTimeout(() => c.classList.remove("fade-in"), 700); };
   const seen = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting || (e.boundingClientRect.top < 0 && e.boundingClientRect.height)) { seen.unobserve(e.target); show(e.target); } }), { rootMargin: "0px 0px -6% 0px" });
-  $$("#home .pillars li, .part-banner, .chapter-card, .leaves li, .offer").forEach((c) => { c.classList.add("fade-wait"); seen.observe(c); });
+  $$("#home .steps li, .tile, .card, .leaves li").forEach((c) => { c.classList.add("fade-wait"); seen.observe(c); });
   document.addEventListener("focusin", (e) => { const c = e.target.closest(".fade-wait"); if (c) { seen.unobserve(c); show(c); } });
 }
 
