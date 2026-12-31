@@ -265,9 +265,10 @@ body{font-size:17px}.nav-shell{min-height:66px;gap:10px}.progress{top:63px}.up{r
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 /* Chapter 4 on paper: black on white, without the menu and the buttons */
 @media print{
-html,html.dark{--bg:#fff;--band:#fff;--card:#fff;--paper:#fff;--text:#111;--muted:#333;--line:#bbb;--sea:#111;--clay:#111;color-scheme:light}
+:root,html.dark{--bg:#fff;--band:#fff;--card:#fff;--paper:#fff;--text:#111;--muted:#333;--line:#bbb;--sea:#111;--clay:#111;color-scheme:light}
 @page{margin:18mm 16mm}
-.header,.places,.toc,.contents,.sizes,.above .plain,.wake,.copy,.skip,.progress,.up,.end,.turn,footer,.actions,.stage,.under,dialog,#means{display:none!important}
+.header,.places,.toc,.contents,.sizes,.above,.wake,.copy,.skip,.progress,.up,.end,.turn,footer,.actions,.stage,.under,dialog,#means{display:none!important}
 body{font-size:11pt;overflow:visible}.read{display:block;padding:0}.text{font-size:11pt;line-height:1.55}.text h1{font-size:26pt}.shell{width:100%;max-width:none}
 .text h2,.text h3{break-after:avoid}.text figure,.eq,.code,table,.print,.map{break-inside:avoid}.text figure{border:0;padding:0;margin:14pt 0}.text figure>img{max-height:90mm}.text p,.text li{orphans:3;widows:3}
-.code pre{background:#fff;color:#111;border:1px solid #bbb;white-space:pre-wrap}.text a{color:#111;text-decoration:none}.term{border:0}.scroll{overflow:visible}}
+.code pre{background:#fff;color:#111;border:1px solid #bbb;white-space:pre-wrap}.text a{color:#111;text-decoration:none}.term{border:0}.scroll{overflow:visible}
+.text:after{content:"© 2026 Carlos Mendez. All rights reserved.";display:block;margin-top:18pt;padding-top:8pt;border-top:1px solid #bbb;font:9.5pt var(--sans)}}
