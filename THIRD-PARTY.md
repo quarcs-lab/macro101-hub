@@ -18,7 +18,9 @@ The above copyright notice and this permission notice shall be included in all c
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-## Font
+## Fonts
+
+The equations of Chapter 4 use a part of the font Erewhon Math, Copyright (c) 2019-2024 Michel Bovani and Daniel Flipo, with the same SIL Open Font License 1.1 as below. Its letters come from the Utopia and Erewhon fonts, Copyright (c) 1989, 1991 Adobe Systems Incorporated, and (c) 2014-2024 Michael Sharpe.
 
 The slides hold a copy of the font Inter, Copyright (c) The Inter Project Authors (https://github.com/rsms/inter), with the SIL Open Font License 1.1:
 
