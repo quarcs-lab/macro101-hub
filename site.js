@@ -134,14 +134,6 @@ open(false);
   viewer.addEventListener("click", (e) => { if (e.target === viewer) viewer.close(); });
 }
 
-/* ---- cards fade in as they come into view ---- */
-if (!calm && "IntersectionObserver" in window) {
-  const show = (c) => { c.classList.replace("fade-wait", "fade-in"); setTimeout(() => c.classList.remove("fade-in"), 700); };
-  const seen = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting || (e.boundingClientRect.top < 0 && e.boundingClientRect.height)) { seen.unobserve(e.target); show(e.target); } }), { rootMargin: "0px 0px -6% 0px" });
-  $$(".leaves li").forEach((c) => { c.classList.add("fade-wait"); seen.observe(c); });
-  document.addEventListener("focusin", (e) => { const c = e.target.closest(".fade-wait"); if (c) { seen.unobserve(c); show(c); } });
-}
-
 /* ---- the three steps: they are always there, and they move a little while they are in view ---- */
 if (!calm && "IntersectionObserver" in window) {
   const view = new IntersectionObserver((list) => list.forEach((e) => {
