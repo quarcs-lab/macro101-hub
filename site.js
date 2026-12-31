@@ -144,7 +144,8 @@ if (!calm && "IntersectionObserver" in window) {
     const end = dot.dataset, all = way.getTotalLength();
     const go = (now) => {
       const p = Math.min(1, (now - start) / 3200), at = way.getPointAtLength(all * p * p), on = p < 1 && e.target.classList.contains("run");
-      dot.setAttribute("cx", on ? at.x : end.x); dot.setAttribute("cy", on ? at.y : end.y); if (on) requestAnimationFrame(go);
+      dot.setAttribute("cx", on ? at.x : end.x); dot.setAttribute("cy", on ? at.y : end.y);
+      way.style.strokeDasharray = on ? `${p * p} 2` : ""; if (on) requestAnimationFrame(go);
     };
     requestAnimationFrame(go);
   }), { threshold: .3 });
