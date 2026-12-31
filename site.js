@@ -248,6 +248,7 @@ $$(".copy").forEach((b) => b.addEventListener("click", () => {
   inClipboard(words).then(() => { b.textContent = "Copied"; }, () => { b.textContent = "Select and copy"; const r = document.createRange(); r.selectNodeContents($("code", b.parentElement)); getSelection().removeAllRanges(); getSelection().addRange(r); });
   setTimeout(() => { b.textContent = "Copy"; }, 2500);
 }));
+$$(".contents a").forEach((a) => a.addEventListener("click", () => { a.closest("details").open = false; }));
 const heads = $$(".text h2"), marks = $$(".toc a");
 const watch = new IntersectionObserver((list) => list.forEach((x) => { if (x.isIntersecting) marks.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + x.target.id)); }), { rootMargin: "-15% 0px -70% 0px" });
 heads.forEach((h) => watch.observe(h));
