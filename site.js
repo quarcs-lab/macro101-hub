@@ -37,12 +37,13 @@ function open(move) {
   const view = place.closest("[data-view]") || $("#home");
   if ($(".stage.big")) shut();
   if ($("#mindmap-viewer").open) $("#mindmap-viewer").close();
+  const jump = { behavior: !move || view.hidden ? "instant" : "auto" };      // a new page opens at its place; on the same page, the reader sees the way
   views.forEach((v) => { v.hidden = v !== view; });
   $('nav#navigation a[href="#home"]').toggleAttribute("aria-current", view.id === "home"); if (view.id === "home") $('nav#navigation a[href="#home"]').setAttribute("aria-current", "page");
   document.title = (view.dataset.title ? view.dataset.title + " | " : "") + "Introductory Macroeconomics";
-  if (place === view) scrollTo(0, 0);
+  if (place === view) scrollTo({ top: 0, left: 0, ...jump });
   else {
-    place.scrollIntoView();
+    place.scrollIntoView(jump);
     if (view.id === "read-chapter-4" && move) { place.classList.remove("flash"); void place.offsetWidth; place.classList.add("flash"); }
   }
   if (move) { const h = $("h1", view); if (h && place === view) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
