@@ -3,11 +3,11 @@
 const $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [...e.querySelectorAll(q)];
 const root = document.documentElement, calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* ---- theme and menu ---- */
+/* ---- theme and menu: light for everybody, evening only after a press here. The name "macro101-theme" is this site's own, because the other sites at the same address (Macro 102, the library) save theirs as "theme" ---- */
 const theme = $("#theme-toggle"), menu = $(".menu-button"), nav = $("#navigation"), header = $(".header"), row = $(".nav-shell");
 const themeName = () => theme.setAttribute("aria-label", root.classList.contains("dark") ? "Switch to day" : "Switch to evening");
 themeName();
-theme.addEventListener("click", () => { const dark = root.classList.toggle("dark"); try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {} themeName(); });
+theme.addEventListener("click", () => { const dark = root.classList.toggle("dark"); try { localStorage.setItem("macro101-theme", dark ? "dark" : "light"); } catch (e) {} themeName(); });
 const closeMenu = () => { nav.classList.remove("is-open"); menu.setAttribute("aria-expanded", "false"); };
 menu.addEventListener("click", () => menu.setAttribute("aria-expanded", String(nav.classList.toggle("is-open"))));
 const groups = $$(".nav-group-button"), closeGroups = (but) => groups.forEach((b) => { if (b !== but) b.setAttribute("aria-expanded", "false"); });
