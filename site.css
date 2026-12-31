@@ -36,7 +36,7 @@ button{cursor:pointer}
 .nav-shell{width:1276px;max-width:calc(100% - 64px);margin:auto;min-height:72px;display:flex;align-items:center;gap:20px}
 .brand{display:flex;align-items:center;gap:11px;font:600 17px/1.2 var(--serif);letter-spacing:-.01em;flex-shrink:0}
 .brand-mark{position:relative;flex:none;width:38px;height:38px;border-radius:10px;background:var(--press);color:var(--on-press);font:italic 27px/33px Georgia,serif;text-align:center;padding-right:5px}.brand-mark span{position:absolute;right:4px;top:3px;font:600 12px/1 var(--sans)}
-.header nav{display:flex;align-items:center;gap:4px;margin-left:auto}
+.header nav{display:flex;align-items:center;gap:4px;margin-left:auto;flex:none}.header nav>*,.brand{flex:none}
 .header nav>a,.nav-group-button{padding:10px 13px;border-radius:10px;font-size:15px;font-weight:550;line-height:1.5;color:var(--muted);white-space:nowrap}
 .nav-group-button{display:flex;align-items:center;gap:7px;border:0;background:none}
 .header nav>a:hover,.nav-group-button:hover,.nav-group-button[aria-expanded=true]{color:var(--text);background:var(--band)}
@@ -141,7 +141,7 @@ button{cursor:pointer}
 .map{display:block;border-radius:16px;overflow:hidden;background:#0b1830;color:#dce6f3;cursor:zoom-in}.map img{display:block;width:100%;height:auto}.map span{display:block;padding:11px 16px;font-size:15px;font-weight:600}
 figure{margin:0}.print{padding:18px;border:1px solid var(--line);border-radius:16px;background:#fff;color:#22303c}.print img{display:block;width:100%;height:auto;max-height:430px;object-fit:contain}.print figcaption{font-size:15px;line-height:1.5;margin-top:12px;color:#4a5866}
 .print iframe{width:100%;border:0;display:block;height:760px;background:#fff}
-.wake{text-align:center}.live .wake .button{margin-top:18px}
+.live iframe{max-width:880px;margin:auto}.wake{text-align:center}.live .wake .button{margin-top:18px}
 .stage{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#12283b;box-shadow:var(--shadow)}
 .stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
 .stage .face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4%;padding:5% 6%;background:#12283b;color:#fbf1e6}.dark .stage .face{background:#1a3a50}

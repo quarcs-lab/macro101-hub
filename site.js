@@ -138,18 +138,19 @@ open(false);
 if (!calm && "IntersectionObserver" in window) {
   const show = (c) => { c.classList.replace("fade-wait", "fade-in"); setTimeout(() => c.classList.remove("fade-in"), 700); };
   const seen = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting || (e.boundingClientRect.top < 0 && e.boundingClientRect.height)) { seen.unobserve(e.target); show(e.target); } }), { rootMargin: "0px 0px -6% 0px" });
-  $$("#home .steps li, .tile, .card, .leaves li").forEach((c) => { c.classList.add("fade-wait"); seen.observe(c); });
+  $$("#home .steps li, .leaves li").forEach((c) => { c.classList.add("fade-wait"); seen.observe(c); });
   document.addEventListener("focusin", (e) => { const c = e.target.closest(".fade-wait"); if (c) { seen.unobserve(c); show(c); } });
 }
 
 /* ---- slides: they load only after a press ---- */
 let last = null;
+function into(el) { if (el.getBoundingClientRect().top < header.offsetHeight + 54) (el.closest(".bit") || el).scrollIntoView({ behavior: calm ? "auto" : "smooth" }); }   // its top must not stay behind the menu
 function start(stage, big) {
   if (!$("iframe", stage)) {
     const f = document.createElement("iframe"); f.src = stage.dataset.deck; f.title = stage.dataset.name; f.allow = "fullscreen"; f.allowFullscreen = true;
-    f.addEventListener("load", () => f.focus()); stage.append(f); $(".face", stage).hidden = true;
+    f.addEventListener("load", () => f.focus({ preventScroll: true })); stage.append(f); $(".face", stage).hidden = true;
   }
-  if (big) { last = document.activeElement; stage.classList.add("big"); document.body.style.overflow = "hidden"; $(".bar button", stage).focus(); }
+  if (big) { last = document.activeElement; stage.classList.add("big"); document.body.style.overflow = "hidden"; $(".bar button", stage).focus(); } else into(stage);
 }
 function shut() { const s = $(".stage.big"); if (!s) return; s.classList.remove("big"); document.body.style.overflow = ""; if (last) last.focus(); }
 $$(".stage").forEach((stage) => {
@@ -163,7 +164,7 @@ addEventListener("keydown", (e) => { if (e.key === "Escape") { shut(); hide(); }
 $$("figure[data-live]").forEach((fig) => $(".wake button", fig).addEventListener("click", () => {
   const f = document.createElement("iframe"); f.src = `live/${fig.dataset.live}.html`; f.title = $("figcaption", fig).textContent.slice(0, 90); f.dataset.graph = fig.dataset.live;
   if (fig.classList.contains("live")) $(".wake", fig).replaceWith(f); else { $("img", fig).replaceWith(f); $(".wake button", fig).remove(); }
-  f.focus();
+  f.focus({ preventScroll: true }); into(fig);
 }));
 addEventListener("message", (e) => {
   const m = e.data; if (!m || typeof m.graph !== "string" || !(m.high > 100 && m.high < 4000)) return;
