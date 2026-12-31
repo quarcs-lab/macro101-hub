@@ -934,7 +934,7 @@ margin-right: 0; }
     s.prepend(top);
   });
 
-  const keys = document.createElement("div"), names = [["→", lecture ? "next step, or next button of a graph" : "next slide, or next button of a graph"], ["←", "one step back"], ["Esc", "all slides"]];
+  const keys = document.createElement("div"), names = [["→", lecture ? "next step, or next button of a graph" : "next slide, or next button of a graph"], ["←", "one step back"], ["O", "all slides"]];
   keys.className = "keys";
   if (lecture) names.push(["C", core ? `all ${total} slides (now: the ${count} core slides)` : `only the ${count} core slides, for a short class`]);
   keys.innerHTML = names.map(([k, does]) => `<span><b>${k}</b>${does}</span>`).join("");

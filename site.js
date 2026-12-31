@@ -210,9 +210,9 @@ function start(stage, big) {
       try { f.contentWindow.addEventListener("keydown", (e) => { if (e.key === "Escape" && stage.classList.contains("big")) { e.preventDefault(); e.stopImmediatePropagation(); shut(); } }, true); } catch (e) {}      // Escape works also while the slides hold the keyboard
     }); stage.append(f); $(".face", stage).hidden = true;
   }
-  if (big) { last = document.activeElement; stage.classList.add("big"); document.body.style.overflow = "hidden"; if ($(".wait", stage.parentElement)) $(".bar button", stage).focus(); else $("iframe", stage).focus(); cover("slides", shut); } else into(stage);
+  if (big) { last = document.activeElement; stage.classList.add("big"); root.classList.add("full"); document.body.style.overflow = "hidden"; if ($(".wait", stage.parentElement)) $(".bar button", stage).focus(); else $("iframe", stage).focus(); cover("slides", shut); } else into(stage);
 }
-function shut() { const s = $(".stage.big"); if (!s) return; s.classList.remove("big"); document.body.style.overflow = ""; if (last) last.focus({ preventScroll: true }); uncover(); }
+function shut() { const s = $(".stage.big"); if (!s) return; s.classList.remove("big"); root.classList.remove("full"); document.body.style.overflow = ""; if (last) last.focus({ preventScroll: true }); uncover(); }
 $$(".stage").forEach((stage) => {
   $(".face .button", stage).addEventListener("click", () => start(stage, innerWidth < 760));
   $(".bar button", stage).addEventListener("click", shut);
