@@ -95,7 +95,7 @@
     code span.vs { color: #032f62; } /* VerbatimString */
     code span.wa { color: #ff5555; } /* Warning */
   </style>
-  <link rel="stylesheet" href="slides_files/libs/revealjs/dist/theme/quarto-fbef2e2667be9749ef9d4a2557bb056c.css">
+  <link rel="stylesheet" href="slides_files/libs/revealjs/dist/theme/quarto-2e7e1ea7bf1836f141a5df9f06d305af.css">
   <link href="slides_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="slides_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="slides_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -217,7 +217,7 @@
 </ul>
 <p><a href="https://colab.research.google.com/github/quarcs-lab/macro101-readers/blob/main/class-notebooks/ch01/ch01-class-notebook.ipynb" class="colab-link" target="_blank">Open in Colab</a></p>
 </section>
-<section id="why-did-japan-and-bolivia-diverge" class="slide level2 core chart-layout center" data-minutes="4">
+<section id="why-did-japan-and-bolivia-diverge" class="slide level2 core chart-layout center" data-minutes="4" data-topic="01 · Living standards">
 <h2>Why did Japan and Bolivia diverge?</h2>
 <ul>
 <li>In 1950, both countries had income per person near <strong>4,000 comparable dollars</strong>.</li>
@@ -225,12 +225,12 @@
 </ul>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="figures/japan-bolivia-original.png" height="280"></p>
+<p><img data-src="figures/japan-bolivia-original.png" height="350"></p>
 <figcaption>Maddison 2023 historical income per person; 1950 dashed. Original plot.</figcaption>
 </figure>
 </div>
 </section>
-<section id="four-questions-motivate-the-course" class="slide level2 core roadmap-layout center" data-minutes="3">
+<section id="four-questions-motivate-the-course" class="slide level2 core roadmap-layout center" data-minutes="3" data-topic="01 · Living standards">
 <h2>Four questions motivate the course</h2>
 <ul>
 <li>Growth asks what determines living standards over the <strong>long run</strong>.</li>
@@ -239,7 +239,7 @@
 <li>International economics asks how trade and financial <strong>connections</strong> affect countries.</li>
 </ul>
 </section>
-<section id="total-output-and-average-living-standards-differ" class="slide level2 core center" data-minutes="3">
+<section id="total-output-and-average-living-standards-differ" class="slide level2 core center" data-minutes="3" data-topic="01 · Living standards">
 <h2>Total output and average living standards differ</h2>
 <ul>
 <li>Divide total output by the number of <strong>people</strong> to get output per person.</li>
@@ -247,14 +247,14 @@
 <li>Cross-country real-income comparisons need prices on a <strong>comparable basis</strong>.</li>
 </ul>
 </section>
-<section id="task-1-compare-two-imaginary-economies" class="slide level2 core class-task center" data-minutes="6">
+<section id="task-1-compare-two-imaginary-economies" class="slide level2 core class-task center" data-minutes="6" data-topic="01 · Living standards">
 <h2>Task 1 · Compare two imaginary economies</h2>
 <p><strong>Predict:</strong> Can a country with less total output nevertheless have more output per resident?</p>
 <p><strong>Run / change:</strong> Run these new Islandia-style numbers, then change one population.</p>
 <p><strong>Explain:</strong> Explain why a total and a per-person number answer different questions.</p>
 <p><a href="https://colab.research.google.com/github/quarcs-lab/macro101-readers/blob/main/class-notebooks/ch01/ch01-class-notebook.ipynb" class="colab-link" target="_blank">Open in Colab</a> · <strong>6 min</strong></p>
 </section>
-<section id="python-an-import-a-model-and-a-graph" class="slide level2 core code-intro center" data-minutes="4">
+<section id="python-an-import-a-model-and-a-graph" class="slide level2 core code-intro center" data-minutes="4" data-topic="02 · Growth and models">
 <h2>Python · an import, a model, and a graph</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href=""></a><span class="im">import</span> pymacro101 <span class="im">as</span> pm</span>
 <span id="cb1-2"><a href=""></a>example<span class="op">=</span>pm.growth(<span class="fl">1.0</span>,<span class="fl">1.0</span>,years<span class="op">=</span><span class="dv">10</span>)</span>
@@ -266,7 +266,7 @@
 </ul>
 <p><a href="https://colab.research.google.com/github/quarcs-lab/macro101-readers/blob/main/class-notebooks/ch01/ch01-class-notebook.ipynb" class="colab-link" target="_blank">Open in Colab</a></p>
 </section>
-<section id="a-growth-rate-applies-to-the-previous-level" class="slide level2 core center" data-minutes="3">
+<section id="a-growth-rate-applies-to-the-previous-level" class="slide level2 core center" data-minutes="3" data-topic="02 · Growth and models">
 <h2>A growth rate applies to the previous level</h2>
 <ul>
 <li>Each new year adds growth to the <strong>previous year’s income</strong>.</li>
@@ -275,49 +275,59 @@
 </ul>
 <p><span class="math display">\[y_t=y_0(1+g/100)^t\]</span></p>
 </section>
-<section id="a-small-rate-difference-accumulates" class="slide level2 core chart-layout center" data-minutes="3">
+<section id="a-small-rate-difference-accumulates" class="slide level2 core graph-first chart-layout center" data-minutes="3" data-topic="02 · Growth and models">
 <h2>A small rate difference accumulates</h2>
 <ul>
 <li>The vertical gap grows even though both rates are <strong>constant</strong>.</li>
 <li>The chart compares levels with the same initial <strong>index</strong>.</li>
 </ul>
 <style>
-.reveal .live-model { font-size: .56em; padding: .25em .5em; background: #fffaf2; border: 1px solid #1d5fb4; border-radius: 12px; touch-action: pan-y; display:none; }
-.reveal .live-model input { width: 30%; accent-color: #1f6f6b; vertical-align: middle; touch-action: none; }
-.reveal .live-model output { color:#1f6f6b; font-weight:700; }
-.reveal .live-model small { font-size:.85em; }
+.reveal .slides section.graph-first h2 { margin-bottom:.2em; padding-bottom:.2em; }
+.reveal .slides section.graph-first ul { display:grid; grid-template-columns:1fr 1fr; gap:12px; font-size:.66em; line-height:1.25; margin:.18em 0 .25em .7em; }
+.reveal .slides section.graph-first ul li { margin:0; }
+.reveal .slides section.graph-first .quarto-figure { margin:0; }
+.reveal .live-model { display:none; margin: .18em 0; font-size:.6em; }
 .reveal .live-model.model-ready { display:block; }
-.reveal .live-model .model-visual { display:block; margin:.2em auto 0; max-width:100%; max-height:238px; font-size:16px; color:#182840; }
+.reveal .live-model iframe { display:block; width:100%; height:465px; max-width:none; border:1px solid #c7d6da; border-radius:9px; background:#fffdf7; margin:0; max-height:none; }
+.reveal .live-model .graph-link { display:inline-block; margin-top:5px; padding:4px 12px; border-radius:5px; background:#12305c; color:#fffdf7; font-weight:650; text-decoration:none; font-size:17px; }
 .reveal .live-model.model-ready ~ .quarto-figure { display:none; }
 html.print-pdf .reveal .live-model.model-ready { display:none; }
 html.print-pdf .reveal .live-model.model-ready ~ .quarto-figure { display:block; }
-@media print { .reveal .live-model.model-ready { display:none; } .reveal .live-model.model-ready ~ .quarto-figure { display:block; } }
+@media print { .reveal .live-model.model-ready { display:none; } .reveal .live-model.model-ready ~ .quarto-figure { display:block; } .graph-phone-launch,.graph-modal { display:none!important; } }
+.graph-phone-launch { display:none; position:fixed; bottom:24px; left:50%; transform:translateX(-50%); z-index:100; min-height:48px; padding:10px 22px; border:2px solid #f4dbab; border-radius:24px; background:#12305c; color:#fffdf7; font:700 16px Inter,Arial,sans-serif; white-space:nowrap; box-shadow:0 4px 18px #12305c33; }
+.graph-phone-launch.active { display:block; }
+.graph-modal { margin:auto; width:min(96vw,1000px); height:94dvh; max-width:100%; max-height:100%; padding:0; border:1px solid #a8b9c6; border-radius:12px; background:#fffdf7; overflow:hidden; color:#12305c; }
+.graph-modal::backdrop { background:#12305cbb; }
+.graph-modal .graph-modal-bar { height:52px; display:flex; align-items:center; justify-content:space-between; padding:0 12px; background:#12305c; color:white; font:650 16px Inter,Arial,sans-serif; }
+.graph-modal .graph-close { min-height:44px; padding:0 14px; border:1px solid #f4dbab; border-radius:5px; background:#fffdf7; color:#12305c; font:700 16px Inter,Arial,sans-serif; }
+.graph-modal iframe { display:block; width:100%; height:calc(100% - 52px); border:0; background:#fffdf7; }
 </style>
-<div class="live-model" data-model="growth">
-<label>Faster island annual growth (%) <input type="range" min="1.5" max="5" step="0.5" value="3.5" aria-label="Faster island annual growth (%)"></label> <span class="model-rate">3.5%</span> →
-<output aria-live="polite">
-395.93
-</output>
-<p><br><small>Income index at year 40; benchmark grows at 1.5% to 181.40. Standalone equivalent of compound growth.</small> <svg class="model-visual" width="680" height="238" viewbox="0 0 680 238" role="img" aria-label="Two compounded income trajectories"><path d="M70 12V202H640" fill="none" stroke="#18324a"></path><text x="10" y="20">750</text><text x="20" y="202">0</text><text x="66" y="225">0</text><text x="620" y="225">40 years</text><text x="92" y="20" fill="#246bad">Benchmark 1.5%</text><text x="300" y="20" fill="#258b85">Adjustable island</text><polyline class="baseline-line" fill="none" stroke="#246bad" stroke-width="4"></polyline><polyline class="model-line" fill="none" stroke="#258b85" stroke-width="4"></polyline></svg></p>
+<div class="live-model" data-model="growth" data-graph-src="figures/growth-interactive.html" data-prevent-swipe="">
+<iframe src="figures/growth-interactive.html?embed=1" title="Native pymacro101 compound growth" sandbox="allow-scripts" loading="lazy" data-prevent-swipe="">
+</iframe>
+<p><a class="graph-link" href="figures/growth-interactive.html" target="_blank" rel="noopener">Open full-size interactive graph ↗</a></p>
 </div>
 <script>
-(()=>{const box=document.querySelector('.live-model[data-model="growth"]');const r=box.querySelector('input');function update(){const v=Number(r.value);box.querySelector('.model-rate').textContent=v.toFixed(1)+'%';const result=100*Math.pow(1+v/100,40);box.querySelector('output').textContent=result.toFixed(2);const path=g=>Array.from({length:41},(_,t)=>`${70+14.25*t},${202-190*100*Math.pow(1+g/100,t)/750}`).join(' ');box.querySelector('.baseline-line').setAttribute('points',path(1.5));box.querySelector('.model-line').setAttribute('points',path(v));}r.addEventListener('input',update);for(const type of ['keydown','pointerdown','touchstart','touchmove'])r.addEventListener(type,e=>e.stopPropagation());update();box.classList.add('model-ready');})();
+(()=>{const box=document.querySelector('.live-model[data-model="growth"]');box.classList.add('model-ready');})();
+</script>
+<script>
+(()=>{if(window.macroGraphLaunch)return;window.macroGraphLaunch=true;function init(){if(!window.Reveal||!Reveal.isReady()){setTimeout(init,100);return;}const button=document.createElement('button');button.className='graph-phone-launch';button.textContent='Open full-size interactive graph';button.setAttribute('aria-controls','graph-modal');document.body.append(button);const modal=document.createElement('dialog');modal.id='graph-modal';modal.className='graph-modal';modal.setAttribute('aria-label','Full-size interactive graph');modal.innerHTML='<div class="graph-modal-bar"><span>Interactive graph</span><button class="graph-close" type="button">Close ✕</button></div><iframe title="Full-size interactive graph" sandbox="allow-scripts"></iframe>';document.body.append(modal);const frame=modal.querySelector('iframe');const update=()=>{const slide=Reveal.getCurrentSlide(),model=slide&&slide.querySelector('.live-model');const active=!!model&&innerWidth<=600&&innerHeight>innerWidth;button.classList.toggle('active',active&&!modal.open);button.dataset.src=active?model.dataset.graphSrc:'';};button.addEventListener('click',()=>{if(!button.dataset.src)return;frame.src=button.dataset.src;modal.showModal();update();modal.querySelector('.graph-close').focus();});modal.querySelector('.graph-close').addEventListener('click',()=>modal.close());modal.addEventListener('close',()=>{frame.removeAttribute('src');update();button.focus();});Reveal.on('slidechanged',update);window.addEventListener('resize',update);window.addEventListener('scroll',update,{passive:true});update();}init();})();
 </script>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="figures/growth-comparison.png" height="280"></p>
+<p><img data-src="figures/growth-comparison.png" height="350"></p>
 <figcaption>Illustration: both start at 100; annual rates 1.5% and 3.5%.</figcaption>
 </figure>
 </div>
 </section>
-<section id="task-2-predict-a-widening-income-gap" class="slide level2 core class-task center" data-minutes="7">
+<section id="task-2-predict-a-widening-income-gap" class="slide level2 core class-task center" data-minutes="7" data-topic="02 · Growth and models">
 <h2>Task 2 · Predict a widening income gap</h2>
 <p><strong>Predict:</strong> Two equally rich islands grow at 1.5% and 3.5%. Guess the income ratio after 40 years.</p>
 <p><strong>Run / change:</strong> Run the model and inspect years 0, 10, 20 and 40. Move the second rate.</p>
 <p><strong>Explain:</strong> Explain the gap using repeated growth, not a fixed number of added units.</p>
 <p><a href="https://colab.research.google.com/github/quarcs-lab/macro101-readers/blob/main/class-notebooks/ch01/ch01-class-notebook.ipynb" class="colab-link" target="_blank">Open in Colab</a> · <strong>7 min</strong></p>
 </section>
-<section id="compare-historical-incomes-on-consistent-units" class="slide level2 core center" data-minutes="2">
+<section id="compare-historical-incomes-on-consistent-units" class="slide level2 core center" data-minutes="2" data-topic="02 · Growth and models">
 <h2>Compare historical incomes on consistent units</h2>
 <ul>
 <li>The historical series measure income per resident in common purchasing-power-adjusted <strong>2022 dollars</strong>.</li>
@@ -325,7 +335,7 @@ html.print-pdf .reveal .live-model.model-ready ~ .quarto-figure { display:block;
 <li>A comparison of two histories is not an estimate of the effect of one <strong>policy</strong>.</li>
 </ul>
 </section>
-<section id="python-tables-select-countries-and-years" class="slide level2 core code-intro center" data-minutes="3">
+<section id="python-tables-select-countries-and-years" class="slide level2 core code-intro center" data-minutes="3" data-topic="02 · Growth and models">
 <h2>Python tables · select countries and years</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href=""></a>income_data <span class="op">=</span> pm.data(<span class="st">"income"</span>)</span>
 <span id="cb2-2"><a href=""></a>rows <span class="op">=</span> income_data.country.isin([<span class="st">"Japan"</span>, <span class="st">"Bolivia"</span>])</span>
@@ -336,14 +346,14 @@ html.print-pdf .reveal .live-model.model-ready ~ .quarto-figure { display:block;
 </ul>
 <p><a href="https://colab.research.google.com/github/quarcs-lab/macro101-readers/blob/main/class-notebooks/ch01/ch01-class-notebook.ipynb" class="colab-link" target="_blank">Open in Colab</a></p>
 </section>
-<section id="task-3-examine-japan-and-bolivia-across-two-starting-dates" class="slide level2 core class-task center" data-minutes="7">
+<section id="task-3-examine-japan-and-bolivia-across-two-starting-dates" class="slide level2 core class-task center" data-minutes="7" data-topic="02 · Growth and models">
 <h2>Task 3 · Examine Japan and Bolivia across two starting dates</h2>
 <p><strong>Predict:</strong> If the countries have similar average incomes in one selected year, does that guarantee similar histories?</p>
 <p><strong>Run / change:</strong> Read the table for 1938, 1950 and 2022; open the historical graph starting in 1938.</p>
 <p><strong>Explain:</strong> Describe what changes when the starting year moves. Separate facts from a causal explanation.</p>
 <p><a href="https://colab.research.google.com/github/quarcs-lab/macro101-readers/blob/main/class-notebooks/ch01/ch01-class-notebook.ipynb" class="colab-link" target="_blank">Open in Colab</a> · <strong>7 min</strong></p>
 </section>
-<section id="a-contraction-is-not-the-same-as-a-long-run-decline" class="slide level2 core chart-layout center" data-minutes="3">
+<section id="a-contraction-is-not-the-same-as-a-long-run-decline" class="slide level2 core chart-layout center" data-minutes="3" data-topic="03 · Fluctuations">
 <h2>A contraction is not the same as a long-run decline</h2>
 <ul>
 <li>A negative annual growth rate means real output fell relative to the <strong>previous year</strong>.</li>
@@ -351,12 +361,12 @@ html.print-pdf .reveal .live-model.model-ready ~ .quarto-figure { display:block;
 </ul>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="figures/contraction-path.png" height="280"></p>
+<p><img data-src="figures/contraction-path.png" height="350"></p>
 <figcaption>Illustrative output levels: a dip can coexist with long-run growth.</figcaption>
 </figure>
 </div>
 </section>
-<section id="python-tables-sort-before-calculating-growth" class="slide level2 core code-intro center" data-minutes="3">
+<section id="python-tables-sort-before-calculating-growth" class="slide level2 core code-intro center" data-minutes="3" data-topic="03 · Fluctuations">
 <h2>Python tables · sort before calculating growth</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href=""></a>demo_output <span class="op">=</span> pm.data(<span class="st">"output"</span>)</span>
 <span id="cb3-2"><a href=""></a>demo_spain <span class="op">=</span> demo_output[demo_output.country.eq(<span class="st">"Spain"</span>)]</span>
@@ -368,49 +378,59 @@ html.print-pdf .reveal .live-model.model-ready ~ .quarto-figure { display:block;
 </ul>
 <p><a href="https://colab.research.google.com/github/quarcs-lab/macro101-readers/blob/main/class-notebooks/ch01/ch01-class-notebook.ipynb" class="colab-link" target="_blank">Open in Colab</a></p>
 </section>
-<section id="task-4-count-contraction-years-for-a-country" class="slide level2 core class-task center" data-minutes="7">
+<section id="task-4-count-contraction-years-for-a-country" class="slide level2 core class-task center" data-minutes="7" data-topic="03 · Fluctuations">
 <h2>Task 4 · Count contraction years for a country</h2>
 <p><strong>Predict:</strong> Does an economy that grows in the long run avoid every contraction? Predict how many negative growth years Spain had since 1971.</p>
 <p><strong>Run / change:</strong> Compute Spain’s adjacent annual growth changes and inspect the interactive world chart.</p>
 <p><strong>Explain:</strong> Explain why a negative annual change is different from being below a pre-crisis level.</p>
 <p><a href="https://colab.research.google.com/github/quarcs-lab/macro101-readers/blob/main/class-notebooks/ch01/ch01-class-notebook.ipynb" class="colab-link" target="_blank">Open in Colab</a> · <strong>7 min</strong></p>
 </section>
-<section id="inflation-is-the-change-in-a-price-level" class="slide level2 core chart-layout center" data-minutes="3">
+<section id="inflation-is-the-change-in-a-price-level" class="slide level2 core graph-first chart-layout center" data-minutes="3" data-topic="04 · Prices">
 <h2>Inflation is the change in a price level</h2>
 <ul>
 <li>Set the base-period basket index to <strong>100</strong>.</li>
 <li>Slower positive inflation means prices keep <strong>rising</strong>; falling prices require negative inflation.</li>
 </ul>
 <style>
-.reveal .live-model { font-size: .56em; padding: .25em .5em; background: #fffaf2; border: 1px solid #1d5fb4; border-radius: 12px; touch-action: pan-y; display:none; }
-.reveal .live-model input { width: 30%; accent-color: #1f6f6b; vertical-align: middle; touch-action: none; }
-.reveal .live-model output { color:#1f6f6b; font-weight:700; }
-.reveal .live-model small { font-size:.85em; }
+.reveal .slides section.graph-first h2 { margin-bottom:.2em; padding-bottom:.2em; }
+.reveal .slides section.graph-first ul { display:grid; grid-template-columns:1fr 1fr; gap:12px; font-size:.66em; line-height:1.25; margin:.18em 0 .25em .7em; }
+.reveal .slides section.graph-first ul li { margin:0; }
+.reveal .slides section.graph-first .quarto-figure { margin:0; }
+.reveal .live-model { display:none; margin: .18em 0; font-size:.6em; }
 .reveal .live-model.model-ready { display:block; }
-.reveal .live-model .model-visual { display:block; margin:.2em auto 0; max-width:100%; max-height:238px; font-size:16px; color:#182840; }
+.reveal .live-model iframe { display:block; width:100%; height:465px; max-width:none; border:1px solid #c7d6da; border-radius:9px; background:#fffdf7; margin:0; max-height:none; }
+.reveal .live-model .graph-link { display:inline-block; margin-top:5px; padding:4px 12px; border-radius:5px; background:#12305c; color:#fffdf7; font-weight:650; text-decoration:none; font-size:17px; }
 .reveal .live-model.model-ready ~ .quarto-figure { display:none; }
 html.print-pdf .reveal .live-model.model-ready { display:none; }
 html.print-pdf .reveal .live-model.model-ready ~ .quarto-figure { display:block; }
-@media print { .reveal .live-model.model-ready { display:none; } .reveal .live-model.model-ready ~ .quarto-figure { display:block; } }
+@media print { .reveal .live-model.model-ready { display:none; } .reveal .live-model.model-ready ~ .quarto-figure { display:block; } .graph-phone-launch,.graph-modal { display:none!important; } }
+.graph-phone-launch { display:none; position:fixed; bottom:24px; left:50%; transform:translateX(-50%); z-index:100; min-height:48px; padding:10px 22px; border:2px solid #f4dbab; border-radius:24px; background:#12305c; color:#fffdf7; font:700 16px Inter,Arial,sans-serif; white-space:nowrap; box-shadow:0 4px 18px #12305c33; }
+.graph-phone-launch.active { display:block; }
+.graph-modal { margin:auto; width:min(96vw,1000px); height:94dvh; max-width:100%; max-height:100%; padding:0; border:1px solid #a8b9c6; border-radius:12px; background:#fffdf7; overflow:hidden; color:#12305c; }
+.graph-modal::backdrop { background:#12305cbb; }
+.graph-modal .graph-modal-bar { height:52px; display:flex; align-items:center; justify-content:space-between; padding:0 12px; background:#12305c; color:white; font:650 16px Inter,Arial,sans-serif; }
+.graph-modal .graph-close { min-height:44px; padding:0 14px; border:1px solid #f4dbab; border-radius:5px; background:#fffdf7; color:#12305c; font:700 16px Inter,Arial,sans-serif; }
+.graph-modal iframe { display:block; width:100%; height:calc(100% - 52px); border:0; background:#fffdf7; }
 </style>
-<div class="live-model" data-model="inflation">
-<label>Second-year inflation (%) <input type="range" min="-5" max="10" step="1" value="5" aria-label="Second-year inflation (%)"></label> <span class="model-rate">5%</span> →
-<output aria-live="polite">
-115.50
-</output>
-<p><br><small>First-year inflation = 10%; second-year basket index from base 100.</small> <svg class="model-visual" width="680" height="238" viewbox="0 0 680 238" role="img" aria-label="Basket price index across three years"><path d="M70 12V202H640" fill="none" stroke="#18324a"></path><text x="10" y="20">130</text><text x="20" y="202">0</text><rect x="110" y="55.85" width="105" height="146.15" fill="#258b85"></rect><rect x="290" y="41.23" width="105" height="160.77" fill="#258b85"></rect><rect class="model-bar" x="470" y="33.19" width="105" height="168.81" fill="#258b85"></rect><text x="131" y="48">100</text><text x="310" y="34">110</text><text x="119" y="225">Base</text><text x="295" y="225">+10%</text><text x="463" y="225">Year 2</text></svg></p>
+<div class="live-model" data-model="inflation" data-graph-src="figures/inflation-interactive.html" data-prevent-swipe="">
+<iframe src="figures/inflation-interactive.html?embed=1" title="Interactive illustrative basket-price index" sandbox="allow-scripts" loading="lazy" data-prevent-swipe="">
+</iframe>
+<p><a class="graph-link" href="figures/inflation-interactive.html" target="_blank" rel="noopener">Open full-size interactive graph ↗</a></p>
 </div>
 <script>
-(()=>{const box=document.querySelector('.live-model[data-model="inflation"]');const r=box.querySelector('input');function update(){const v=Number(r.value);box.querySelector('.model-rate').textContent=v.toFixed(1)+'%';const result=110*(1+v/100);box.querySelector('output').textContent=result.toFixed(2);const h=result/130*190;const bar=box.querySelector('.model-bar');bar.setAttribute('height',String(h));bar.setAttribute('y',String(202-h));}r.addEventListener('input',update);for(const type of ['keydown','pointerdown','touchstart','touchmove'])r.addEventListener(type,e=>e.stopPropagation());update();box.classList.add('model-ready');})();
+(()=>{const box=document.querySelector('.live-model[data-model="inflation"]');box.classList.add('model-ready');})();
+</script>
+<script>
+(()=>{if(window.macroGraphLaunch)return;window.macroGraphLaunch=true;function init(){if(!window.Reveal||!Reveal.isReady()){setTimeout(init,100);return;}const button=document.createElement('button');button.className='graph-phone-launch';button.textContent='Open full-size interactive graph';button.setAttribute('aria-controls','graph-modal');document.body.append(button);const modal=document.createElement('dialog');modal.id='graph-modal';modal.className='graph-modal';modal.setAttribute('aria-label','Full-size interactive graph');modal.innerHTML='<div class="graph-modal-bar"><span>Interactive graph</span><button class="graph-close" type="button">Close ✕</button></div><iframe title="Full-size interactive graph" sandbox="allow-scripts"></iframe>';document.body.append(modal);const frame=modal.querySelector('iframe');const update=()=>{const slide=Reveal.getCurrentSlide(),model=slide&&slide.querySelector('.live-model');const active=!!model&&innerWidth<=600&&innerHeight>innerWidth;button.classList.toggle('active',active&&!modal.open);button.dataset.src=active?model.dataset.graphSrc:'';};button.addEventListener('click',()=>{if(!button.dataset.src)return;frame.src=button.dataset.src;modal.showModal();update();modal.querySelector('.graph-close').focus();});modal.querySelector('.graph-close').addEventListener('click',()=>modal.close());modal.addEventListener('close',()=>{frame.removeAttribute('src');update();button.focus();});Reveal.on('slidechanged',update);window.addEventListener('resize',update);window.addEventListener('scroll',update,{passive:true});update();}init();})();
 </script>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="figures/slower-inflation.png" height="280"></p>
+<p><img data-src="figures/slower-inflation.png" height="350"></p>
 <figcaption>Illustration: inflation slows from 10% to 5%; the basket is still more expensive.</figcaption>
 </figure>
 </div>
 </section>
-<section id="python-tables-perform-the-same-calculation-per-country" class="slide level2 core code-intro center" data-minutes="3">
+<section id="python-tables-perform-the-same-calculation-per-country" class="slide level2 core code-intro center" data-minutes="3" data-topic="04 · Prices">
 <h2>Python tables · perform the same calculation per country</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href=""></a>demo_rates <span class="op">=</span> pm.data(<span class="st">"prices"</span>)</span>
 <span id="cb4-2"><a href=""></a>demo_rates <span class="op">=</span> demo_rates[demo_rates.year.between(<span class="dv">2022</span>, <span class="dv">2024</span>)]</span>
@@ -422,14 +442,14 @@ html.print-pdf .reveal .live-model.model-ready ~ .quarto-figure { display:block;
 </ul>
 <p><a href="https://colab.research.google.com/github/quarcs-lab/macro101-readers/blob/main/class-notebooks/ch01/ch01-class-notebook.ipynb" class="colab-link" target="_blank">Open in Colab</a></p>
 </section>
-<section id="task-5-build-a-price-index-from-annual-inflation" class="slide level2 core class-task center" data-minutes="7">
+<section id="task-5-build-a-price-index-from-annual-inflation" class="slide level2 core class-task center" data-minutes="7" data-topic="04 · Prices">
 <h2>Task 5 · Build a price index from annual inflation</h2>
 <p><strong>Predict:</strong> If two local baskets begin at 100, will inflation differences compound over 25 years?</p>
 <p><strong>Run / change:</strong> Calculate a base-1999 price index for Brazil and Japan using 2000–2024 annual inflation, then open the graph.</p>
 <p><strong>Explain:</strong> Explain why a higher price index alone does not prove that real wages fell.</p>
 <p><a href="https://colab.research.google.com/github/quarcs-lab/macro101-readers/blob/main/class-notebooks/ch01/ch01-class-notebook.ipynb" class="colab-link" target="_blank">Open in Colab</a> · <strong>7 min</strong></p>
 </section>
-<section id="exports-are-a-flow-measured-relative-to-output" class="slide level2 core chart-layout center" data-minutes="3">
+<section id="exports-are-a-flow-measured-relative-to-output" class="slide level2 core chart-layout center" data-minutes="3" data-topic="05 · Trade">
 <h2>Exports are a flow measured relative to output</h2>
 <ul>
 <li>Exports are sales to customers <strong>abroad</strong>.</li>
@@ -437,33 +457,33 @@ html.print-pdf .reveal .live-model.model-ready ~ .quarto-figure { display:block;
 </ul>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="figures/trade-flows.png" height="280"></p>
+<p><img data-src="figures/trade-flows.png" height="350"></p>
 <figcaption>Illustrative Thailand 2023 gross flows per 100 GDP; WDI vintage as bundled.</figcaption>
 </figure>
 </div>
 </section>
-<section id="task-6-compare-trade-exposure" class="slide level2 core class-task center" data-minutes="7">
+<section id="task-6-compare-trade-exposure" class="slide level2 core class-task center" data-minutes="7" data-topic="05 · Trade">
 <h2>Task 6 · Compare trade exposure</h2>
 <p><strong>Predict:</strong> Will a smaller economy necessarily sell a smaller share of its output abroad?</p>
 <p><strong>Run / change:</strong> Read Thailand and United States exports/imports as shares of GDP in 2023; move the country selector.</p>
 <p><strong>Explain:</strong> Explain why exports/GDP is not the fraction of domestic output consumed abroad and is not automatically the trade balance.</p>
 <p><a href="https://colab.research.google.com/github/quarcs-lab/macro101-readers/blob/main/class-notebooks/ch01/ch01-class-notebook.ipynb" class="colab-link" target="_blank">Open in Colab</a> · <strong>7 min</strong></p>
 </section>
-<section id="a-model-simplifies-the-economy-to-explore-a-mechanism" class="slide level2 core center" data-minutes="1">
+<section id="a-model-simplifies-the-economy-to-explore-a-mechanism" class="slide level2 core center" data-minutes="1" data-topic="06 · Research thinking">
 <h2>A model simplifies the economy to explore a mechanism</h2>
 <ul>
 <li>Islandia is a simplified economy, not a literal forecast; each experiment changes one <strong>assumption</strong>.</li>
 <li>A model result is conditional on its chosen <strong>inputs</strong>.</li>
 </ul>
 </section>
-<section id="task-7-challenge-write-your-first-research-note" class="slide level2 core class-task center" data-minutes="6">
+<section id="task-7-challenge-write-your-first-research-note" class="slide level2 core class-task center" data-minutes="6" data-topic="06 · Research thinking">
 <h2>Task 7 · Challenge · write your first research note</h2>
 <p><strong>Predict:</strong> How would reducing growth of the faster imaginary island change the 20-year gap? Choose a prediction.</p>
 <p><strong>Run / change:</strong> Run the original and alternative parameter sets. Change one parameter again yourself.</p>
 <p><strong>Explain:</strong> Write a one-sentence mechanism, one numerical result and one limitation.</p>
 <p><a href="https://colab.research.google.com/github/quarcs-lab/macro101-readers/blob/main/class-notebooks/ch01/ch01-class-notebook.ipynb" class="colab-link" target="_blank">Open in Colab</a> · <strong>Optional · 6 min</strong></p>
 </section>
-<section id="the-course-connects-data-models-and-questions" class="slide level2 core center" data-minutes="2">
+<section id="the-course-connects-data-models-and-questions" class="slide level2 core center" data-minutes="2" data-topic="06 · Research thinking">
 <h2>The course connects data, models and questions</h2>
 <ul>
 <li>An observed pattern asks a question; a simplified model proposes a <strong>mechanism</strong>.</li>
