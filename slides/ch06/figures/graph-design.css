@@ -1,0 +1,33 @@
+/* Macro101 graph card: generous plot, separate interpretation and controls. */
+:root{--ink:#182840;--navy:#12305c;--teal:#087b73;--gold:#b37823;--paper:#fffdf7;--line:#d8e1e6}
+*{box-sizing:border-box} html{color-scheme:light} body{max-width:none;margin:0;padding:16px;background:#fffdf7;color:var(--ink);font:17px/1.4 Inter,Arial,Helvetica,sans-serif;overflow-x:hidden}
+body.graph-card{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-auto-rows:auto;gap:8px 20px;align-items:start}
+#title{grid-column:1/-1;grid-row:1;font-size:22px;line-height:1.15;letter-spacing:-.025em;color:var(--navy);margin:0 0 2px;font-weight:750}
+#story{grid-column:2;grid-row:2;min-height:0;padding:12px 14px;background:#e8f3f0;border-left:4px solid var(--teal);border-radius:6px;margin:0;font-size:17px;line-height:1.35;color:var(--ink);font-weight:600}
+#chart-description{grid-column:1;grid-row:2;margin:0;color:#4b5e70;font-size:15px;line-height:1.35}
+#chart{grid-column:1;grid-row:3 / span 4;width:100%;min-width:0;background:white;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+#sliders{grid-column:2;grid-row:3;align-self:start;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:8px}
+#sliders .row{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:6px 10px;align-items:center;font-size:16px;min-height:0}
+#sliders .row label{grid-column:1/-1;line-height:1.3;font-weight:600;color:var(--navy)}
+#sliders .row input[type=range]{grid-column:1;min-width:0;width:100%;height:48px;margin:0;accent-color:var(--teal);touch-action:none;cursor:ew-resize}
+#sliders .row input:not([type=range]),#sliders .row .box{grid-column:2;min-width:0;font-size:17px;font-weight:700;color:var(--teal);padding:8px 4px}
+#reset{grid-column:2;grid-row:4;min-height:44px;padding:8px 14px;background:#fff;border:1px solid #a8b9c6;border-radius:6px;color:var(--navy);font-size:15px;font-weight:650;cursor:pointer}
+#values{grid-column:1;grid-row:7;margin:0;color:var(--navy);font-size:14px}
+#scales{grid-column:2;grid-row:5;margin:0;font-size:14px;color:#4b5e70}
+#legend{grid-column:1;grid-row:8;font-size:14px;margin:0}
+#tell{grid-column:2;grid-row:6;font-size:14px;margin:0}
+#source{grid-column:1/-1;grid-row:9;margin:0;color:#4b5e70;font-size:13px}
+#equations:empty,#equations[hidden],#cards[hidden],#chain[hidden],#legend[hidden],#moves[hidden],#tell[hidden],#guide[hidden],#closer[hidden]{display:none!important}
+body.embed #title{display:none} body.embed #chart-description{font-size:14px} body.embed #chart{grid-row:3 / span 4} body.embed #tell,body.embed #scales,body.embed #values,body.embed #legend,body.embed #source{display:none!important} body.embed #chart-description{grid-row:1} body.embed #story{grid-row:1 / span 2}
+@media(max-width:650px){body.graph-card{display:flex;flex-direction:column;gap:9px;padding:12px} #title{order:0;font-size:21px;margin:0} #story{order:1;font-size:17px;width:100%;padding:10px 12px} #sliders{order:2;width:100%;padding:9px 12px} #reset{order:3;min-height:44px} #chart-description{order:4;font-size:14px} #chart{order:5;width:100%} #values{order:6} #scales{order:7} #tell{order:8} #legend{order:9} #source{order:10} #sliders .row input[type=range]{height:52px} }
+:focus-visible{outline:3px solid #b37823;outline-offset:3px} 
+/* Embedded projection: chart begins at the same height as the interpretation panel. */
+body.embed #chart-description{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+body.embed #chart{grid-column:1;grid-row:1/span 5}
+body.embed #story{grid-column:2;grid-row:1;align-self:start}
+body.embed #sliders{grid-column:2;grid-row:2;align-self:start}
+body.embed #reset{grid-column:2;grid-row:4}
+body.embed #result{grid-column:2;grid-row:3}
+body.embed{gap:9px 20px;padding:16px}
+/* Portrait full-size mode prioritizes a comfortable slider and the complete plot. */
+@media(max-width:650px){body.graph-card{gap:8px;padding:10px} #title{font-size:19px;line-height:1.18} #story{font-size:15.5px;padding:8px 10px;line-height:1.3} #chart-description{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap} #sliders{padding:8px 10px} #reset{order:7} #chart{order:5} #values{order:8} #scales{order:9} #tell{order:10} }
